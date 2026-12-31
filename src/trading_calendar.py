@@ -1,4 +1,3 @@
-
 from datetime import date, datetime, timedelta
 from functools import lru_cache
 from zoneinfo import ZoneInfo
@@ -27,6 +26,31 @@ EXCLUDED_SESSIONS = {
 }
 
 
+# Official NSE Capital Market trading calendar for 2027.
+# Circular NSE/CMTR/78111, dated 22 December 2026.
+# https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf
+
+NSE_2027_REGULAR_HOLIDAYS = {
+    date(2027, 1, 26),
+    date(2027, 3, 10),
+    date(2027, 3, 22),
+    date(2027, 3, 26),
+    date(2027, 4, 14),
+    date(2027, 4, 15),
+    date(2027, 4, 19),
+    date(2027, 5, 17),
+    date(2027, 6, 16),
+    date(2027, 10, 29),
+}
+
+# Muhurat trading confirmed; session timings pending.
+NSE_2027_SPECIAL_SESSIONS = {
+    date(2027, 10, 29),
+}
+
+LAST_VERIFIED_CALENDAR_YEAR = 2027
+
+
 def normalize_date(value) -> date:
 
     return pd.Timestamp(value).date()
@@ -51,6 +75,41 @@ def get_trading_sessions(start, end) -> list[date]:
         raise ValueError(
             "Start date must precede end date."
         )
+
+    # Reject future dates outside verified calendar coverage.
+    if end.year > LAST_VERIFIED_CALENDAR_YEAR:
+        raise ValueError(
+            f"Trading calendar coverage unavailable for {start} to {end}. "
+            "Update and verify the exchange calendar before generating forecasts."
+        )
+
+    # Preserve historical calendar logic through 2026.
+    # Use official NSE reference dates for 2027.
+    if end.year == 2027:
+
+        historical_end = date(2026, 12, 31)
+
+        sessions = (
+            get_trading_sessions(start, historical_end)
+            if start <= historical_end
+            else []
+        )
+
+        current = max(start, date(2027, 1, 1))
+
+        while current <= end:
+
+            regular_session = (
+                current.weekday() < 5
+                and current not in NSE_2027_REGULAR_HOLIDAYS
+            )
+
+            if regular_session or current in NSE_2027_SPECIAL_SESSIONS:
+                sessions.append(current)
+
+            current += timedelta(days=1)
+
+        return sorted(set(sessions))
 
     try:
 
@@ -168,6 +227,21 @@ def main():
         "2026-12-19": False,
         "2026-12-20": False,
         "2026-12-21": True,
+        "2026-12-31": True,
+        "2027-01-01": True,
+        "2027-01-02": False,
+        "2027-01-04": True,
+        "2027-01-26": False,
+        "2027-03-10": False,
+        "2027-03-22": False,
+        "2027-03-26": False,
+        "2027-04-14": False,
+        "2027-04-15": False,
+        "2027-04-19": False,
+        "2027-05-17": False,
+        "2027-06-16": False,
+        "2027-10-29": True,
+        "2027-12-25": False,
     }
 
     for value, expected in test_cases.items():
