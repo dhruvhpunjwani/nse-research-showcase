@@ -4,7 +4,7 @@
 
 A local research application for exploring next-session NSE equity price estimates. I developed an end-to-end system that converts manually supplied end-of-day market files into validated, versioned datasets, benchmark and experimental model outputs, and an interactive watchlist.
 
-**Status:** Research V1 completed and version-tagged in December 2026; deployment and independent user acceptance testing pending. This public repository is a portfolio case study, not the operational application.
+**Status:** Research V1 completed and version-tagged in December 2026; deployment and independent user acceptance testing pending. This public repository is a portfolio case study and sanitised source snapshot, not the operational installation.
 
 ## The problem
 
@@ -92,8 +92,20 @@ Python 3.12 · pandas · NumPy · scikit-learn · yfinance · Tkinter · SQLite 
 
 Research V1 development is complete. Remaining work is independent deployment acceptance testing, further prospective evaluation over additional trading sessions, assessment of whether experimental models outperform benchmarks, and expansion of validated stock coverage.
 
+## Run the synthetic dashboard
+
+From the repository root, with Python 3.12 and Tkinter available:
+
+```bash
+python -m pip install pandas
+python -B examples/synthetic_demo.py --self-test
+python -B examples/synthetic_demo.py
+```
+
+This read-only UI demonstration uses entirely fictional data. It does not download or generate real forecasts. Full operational pipelines require private inputs and separately prepared model artifacts, which are not included.
+
 ## Public repository scope
 
-This repository showcases the system design, research methodology, validation approach and engineering outcomes. Operational source code, licensed market data, raw files, trained model artifacts, credentials and private Git history are not published. The application is an experimental research tool and does not execute trades.
+This repository showcases the system design, research methodology, validation approach and engineering outcomes. Sanitised Python source is provided. Licensed market data, raw files, trained model artifacts, operational configuration, credentials and private Git history are not published. See [source scope](docs/source-scope.md). The application is an experimental research tool and does not execute trades.
 
 **Author:** Dhruv Punjwani
