@@ -25,6 +25,12 @@ The objective was to build a repeatable daily research workflow with strong sour
 | Forecast governance | Separates prospective archived research forecasts from retrospective demonstrations, verifies provenance, and withholds unavailable results. |
 | User workflow | Tkinter dashboard, searchable security catalogue, persistent watchlist, incremental stock preparation and one-click Windows launch. |
 
+## Dashboard preview
+
+![NSE Research desktop dashboard](assets/dashboard.png)
+
+*Actual application interface populated exclusively with fictional demonstration data. No licensed market data or real forecasts are displayed.*
+
 ## Architecture
 
 ```mermaid
@@ -58,6 +64,9 @@ These are development and validation pipeline measurements from the V1 developme
 - A repeat daily pipeline execution completed in **58.6 seconds** on the development machine, with exit code 0 and the execution lock released. This is one observed repeat run, not a performance guarantee.
 
 ## Modelling approach and evaluation
+
+[View detailed model evaluation and benchmark comparisons](docs/model-evaluation.md).
+
 
 The modelling workflow compares linear and ridge regression, tree-based models and direction classification against simpler statistical and directional baselines. Evaluation uses chronological splits rather than random shuffling, with separate target isolation, unseen-stock retrospective validation and prospective archive preservation.
 
